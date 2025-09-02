@@ -21,6 +21,7 @@
         const modalCloseBtn = document.getElementById('modal-close');
         const modalMessage = document.getElementById('modal-message');
         const particlesContainer = document.getElementById('particles');
+        const statNumbers = document.querySelectorAll('.stat-number');
 
         // Theme Switching
         function setTheme(theme) {
@@ -114,6 +115,9 @@
                     section.classList.add('visible');
                 }
             });
+
+            // Animate stats counter
+            animateStats();
         }
 
         window.addEventListener('scroll', handleScroll);
@@ -254,6 +258,32 @@
             }
         });
 
+        // Animate stats counter
+        function animateStats() {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const count = parseInt(stat.innerText);
+                const increment = Math.ceil(target / 100);
+                
+                if (count < target && isElementInViewport(stat)) {
+                    stat.innerText = count + increment;
+                    setTimeout(() => animateStats(), 20);
+                } else {
+                    stat.innerText = target;
+                }
+            });
+        }
+
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
         // Initialize animations on page load
         document.addEventListener('DOMContentLoaded', () => {
             // Create particles
@@ -278,5 +308,17 @@
             const pricingCards = document.querySelectorAll('.pricing-card');
             pricingCards.forEach((card, index) => {
                 card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Add animation delay to team members
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach((member, index) => {
+                member.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Add animation delay to stats
+            const stats = document.querySelectorAll('.stat-item');
+            stats.forEach((stat, index) => {
+                stat.style.animationDelay = `${index * 0.2}s`;
             });
         });
